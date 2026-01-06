@@ -1,11 +1,257 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <meta charset="utf-8">
-  <title>Pages Test</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>mbphone — Company Profile</title>
+  <meta name="description" content="Company profile mbphone. Katalog produk, layanan, dan kontak.">
+  data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><text y=%2280%22 x=%2210%22 font-size=%2290%22>📱</text></svg>
+  <style>
+    :root{
+      --bg:#0a0a0a; --fg:#ffffff; --muted:#cfcfcf;
+      --accent:#ffffff; --accent-weak:#eaeaea;
+      --border:#1f1f1f; --card:#111111;
+    }
+    /* Basic reset */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;
+      background:var(--bg); color:var(--fg); line-height:1.6;
+    }
+    a{color:var(--fg); text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 20px}
+
+    /* Navbar */
+    .nav{
+      position:sticky; top:0; z-index:1000; background:rgba(10,10,10,0.8);
+      backdrop-filter:saturate(180%) blur(8px); border-bottom:1px solid var(--border);
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:12px 20px}
+    .brand{font-weight:700; letter-spacing:.5px}
+    .menu{display:flex; gap:20px}
+    .menu a{padding:6px 10px; border-radius:6px}
+    .menu a:hover{background:#151515}
+
+    /* Hero */
+    .hero{padding:90px 0 70px; border-bottom:1px solid var(--border);}
+    .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:30px}
+    .kicker{color:var(--muted); text-transform:uppercase; font-size:.8rem; letter-spacing:.12em}
+    h1{font-size:clamp(2rem,4.5vw,3rem); margin:.4rem 0 1rem}
+    .lead{color:var(--muted); font-size:1.05rem}
+    .cta{margin-top:24px; display:flex; gap:12px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border:1px solid var(--border);
+      background:var(--fg); color:#000; border-radius:10px; font-weight:600;
+    }
+    .btn-outline{background:transparent; color:var(--fg)}
+    .btn:hover{transform:translateY(-1px)}
+    .card{
+      background:linear-gradient(180deg,#121212,#0d0d0d); border:1px solid var(--border);
+      border-radius:14px; padding:20px;
+    }
+    .metric{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px}
+    .metric .item{background:#0e0e0e; border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center}
+    .metric .item .num{font-size:1.4rem; font-weight:700}
+
+    /* Sections */
+    section{padding:60px 0; border-bottom:1px solid var(--border)}
+    .section-title{font-size:1.6rem; margin:0 0 10px}
+    .section-desc{color:var(--muted); margin-bottom:24px}
+
+    /* Catalogue */
+    .grid{display:grid; gap:18px; grid-template-columns:repeat(3,1fr)}
+    .product{background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden}
+    .product .thumb{aspect-ratio:16/9; background:linear-gradient(135deg,#1b1b1b,#0f0f0f);
+      display:flex; align-items:center; justify-content:center; color:#999; font-size:.9rem}
+    .product .body{padding:14px}
+    .product h3{margin:.2rem 0 .4rem; font-size:1rem}
+    .badge{display:inline-block; padding:4px 8px; border:1px solid var(--border); border-radius:999px; font-size:.75rem; color:#bdbdbd}
+
+    /* Contact */
+    .contact-wrap{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+    .input, .textarea{
+      width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border);
+      background:#0e0e0e; color:var(--fg); outline:none;
+    }
+    .textarea{min-height:140px; resize:vertical}
+    .note{color:#a7a7a7; font-size:.9rem}
+
+    /* Footer */
+    footer{padding:30px 0; color:#8e8e8e}
+    .foot{display:flex; justify-content:space-between; align-items:center; gap:12px}
+    .foot a{color:#8e8e8e}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero-grid{grid-template-columns:1fr}
+      .metric{grid-template-columns:repeat(3,1fr)}
+      .grid{grid-template-columns:1fr 1fr}
+      .contact-wrap{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      .grid{grid-template-columns:1fr}
+      .metric{grid-template-columns:1fr 1fr; gap:12px}
+      .nav-inner{padding:10px 16px}
+    }
+  </style>
 </head>
 <body>
-  <h1>GitHub Pages OK</h1>
-  <p>Repo trial berhasil publish</p>
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="Navigasi utama">
+    <div class="container nav-inner">
+      <div class="brand">mbphone</div>
+      <div class="menu">
+        #homeHome</a>
+        #aboutAbout</a>
+        #catalogueCatalogue</a>
+        #contactContact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker">Trusted mobile solutions</div>
+        <h1>Solusi perangkat & layanan ponsel untuk bisnis dan personal.</h1>
+        <p class="lead">Kami membantu pengadaan, perawatan, dan pengelolaan perangkat dengan standar layanan cepat dan transparan. Presentasi ini dibuat untuk demo—konten dapat diganti sesuai kebutuhan.</p>
+        <div class="cta">
+          <!-- Ganti 62812xxxxxxx dengan nomor WA kamu -->
+          <a class="btn" href="https://wa.me/62812xxxxxxx?text=Halo%20mbphone,%20saya%20tertarik%20dengan%20produk%20dan%20layanan%20Anda." target
+          </a>
+          #catalogueLihat Katalog</a>
+        </div>
+        <div class="metric">
+          <div class="item"><div class="num">24/7</div><div class="lbl">Support</div></div>
+          <div class="item"><div class="num">100+</div><div class="lbl">Unit Ready</div></div>
+          <div class="item"><div class="num">A+</div><div class="lbl">Service Grade</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Highlight</h3>
+        <ul style="color:#bdbdbd; padding-left:18px; margin:10px 0">
+          <li>Garansi unit & layanan</li>
+          <li>Pengadaan cepat untuk kebutuhan proyek</li>
+          <li>Integrasi dengan sistem inventori (roadmap)</li>
+        </ul>
+        <p class="note">Catatan: konten ini placeholder. Kamu bisa mengganti teks dan angka untuk presentasi.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Us</h2>
+      <p class="section-desc">mbphone menyediakan perangkat ponsel baru/rekondisi beserta layanan purna jual. Fokus kami pada pengalaman pelanggan, kecepatan layanan, dan kualitas unit.</p>
+      <div class="card">
+        <p style="margin:0;color:#bdbdbd">Keunggulan:</p>
+        <ul style="color:#bdbdbd; padding-left:18px; margin:8px 0 0">
+          <li>Konsultasi kebutuhan perangkat untuk tim operasional</li>
+          <li>Stok fleksibel—siap skala naik/turun</li>
+          <li>Opsi bundling: casing, tempered glass, & paket data</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section id="catalogue">
+    <div class="container">
+      <h2 class="section-title">Catalogue</h2>
+      <p class="section-desc">Contoh item katalog. Ganti judul, deskripsi, dan harga sesuai data kamu.</p>
+
+      <div class="grid">
+        <!-- Card 1 -->
+        <div class="product">
+          <div class="thumb">Gambar Produk</div>
+          <div class="body">
+            <h3>Smartphone A1</h3>
+            <div class="badge">Rp 2.750.000</div>
+            <p class="note">RAM 6GB, 128GB, garansi 12 bulan.</p>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="product">
+          <div class="thumb">Gambar Produk</div>
+          <div class="body">
+            <h3>Smartphone B2</h3>
+            <div class="badge">Rp 3.900.000</div>
+            <p class="note">RAM 8GB, 256GB, garansi 12 bulan.</p>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="product">
+          <div class="thumb">Gambar Produk</div>
+          <div class="body">
+            <h3>Feature Phone X</h3>
+            <div class="badge">Rp 450.000</div>
+            <p class="note">Cocok untuk operasional lapangan.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta" style="margin-top:20px">
+        <atps://wa.me/62812xxxxxxx?text=Halo%20mbphone,%20saya%20ingin%20memesan%20produk.Pesan via WhatsApp</a>
+        #contactHubungi Kami</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-desc">Silakan hubungi kami melalui WhatsApp atau isi form berikut. Untuk demo, form ini belum menyimpan ke database.</p>
+
+      <div class="contact-wrap">
+        <div class="card">
+          <form id="contactForm">
+            <label>Nama</label>
+            <input class="input" type="text" name="name" placeholder="Nama lengkap" required />
+            <label style="margin-top:10px">Email</label>
+            <input class="input" type="email" name="email" placeholder="email@domain.com" required />
+            <label style="margin-top:10px">Pesan</label>
+            <textarea class="textarea" name="message" placeholder="Tulis pesan..." required></textarea>
+            <button class="btn" type="submit" style="margin-top:12px">Kirim</button>
+            <p class="note" id="formNote" style="margin-top:10px; display:none">Terima kasih! Untuk demo, pesan tidak disimpan. Gunakan WhatsApp untuk respon cepat.</p>
+          </form>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Informasi</h3>
+          <p class="note">Alamat: Cikande, Banten</p>
+          <p class="note">Email: halo@mbphone.id</p>
+          <p class="note">WhatsApp: https://wa.me/62812xxxxxxx+62 812‑xxxx‑xxx</a></p>
+          <p class="note">Jam Operasional: 09:00–18:00 WIB</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container foot">
+      <div>© <span id="y"></span> mbphone — All rights reserved.</div>
+      <div>#homeBack to top ↑</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Tahun dinamis
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Demo submit form (tanpa backend)
+    const f = document.getElementById('contactForm');
+    const note = document.getElementById('formNote');
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      note.style.display = 'block';
+      f.reset();
+    });
+  </script>
 </body>
 </html>
